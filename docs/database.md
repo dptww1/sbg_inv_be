@@ -200,18 +200,32 @@ to replace the `faction` enumeration at some point in the future.  The [faction_
 | name | string | name of the army list, e.g. "Battle of Fornost"
 | abbrev | string | the equivalent [faction](#faction) string, e.g. "fornost"
 | alignment | integer | 0 = Good, 1 = Evil
-| legacy | boolean | if true, army list is now obsolete
+| legacy | boolean | if true, army list is an allegiance rather than an offical GW army list
 | keywords | string | space-separated list of keywords, e.g. "hobbits menOfTheNorth"
 
 `name`, `abbrev`, and `alignment` are required.
 
-`keywords` is one or more words used for filtering the army lists.
+`keywords` is one or more words used for filtering the army lists:
+
+* `angmar`
+* `dolGuldur`
+* `dwarves`
+* `elves`
+* `fellowship`
+* `gondor`
+* `isengard`
+* `menOfTheNorth`
+* `miscEvil`
+* `miscGood`
+* `mordorAndAllies`
+* `moria`
+* `rohan`
 
 ### army_lists_sources
 
 One or more references to the place where an [army_lists](#army_lists)'s specs are defined.
 An army list can have more than one reference (e.g. Rivendell) which makes this table
-necessary.
+necessary (as opposed to embedding the source in the [army_lists](#army_lists) table).
 
 | Field | Type | Notes |
 |-------|------|-------|

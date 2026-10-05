@@ -43,6 +43,8 @@ the [Database Documentation](database.md).
 * [`PUT /character/:id`](#put-characterid)
 * [`GET /faction`](#get-faction)
 * [`GET /faction/:id`](#get-factionid)
+* [`POST /faction`](#post-faction)
+* [`PUT /faction`](#post-faction)
 * [`GET /figure/:id`](#get-figureid)
 * [`POST /figure`](#post-figure)
 * [`PUT /figure/:id`](#put-figureid)
@@ -549,6 +551,87 @@ that cannot be fielded more than once in an army.
 
 The `"owned"` and `"painted"` keys will always be present, even for requests without an authenticated
 user token.  Of course in such cases they are always zero.
+
+### `POST /faction`
+
+- ***Authentication*** Admin
+- ***Normal HTTP Response Code*** 200
+- ***Error HTTP Response Codes***
+     . 401 Authorization error
+
+Creates a new faction (old terminology) or allegiance/army list.
+
+Example input payload:
+
+```json
+{
+  "name": "New Army List/Allegiance",
+  "abbrev": "nala",
+  "alignment": 1,
+  "legacy": false,
+  "keywords": "menOfTheNorth hobbits",
+  "sources": [
+    {
+      "book": "ttt_jb"
+    }
+  ],
+  "faction_figures": [
+    {
+      "figure_id": 123
+    },
+    {
+      "figure_id": 456
+    }
+  ]
+}
+```
+
+`name` and `abbrev` must be unique.
+
+`alignment` is 0 = Good, 1 = Evil
+
+`legacy` determines if the payload represents an Army List (`false`) or an allegiance (`true`).
+
+### `PUT /faction/:id`
+
+- ***Authentication*** Admin
+- ***Normal HTTP Response Code*** 200
+- ***Error HTTP Response Codes***
+     . 401 Authorization error
+
+Updates a faction (old terminology) or allegiance/army list.
+
+Example input payload:
+
+```json
+{
+  "id": 763,
+  "name": "Update Army List/Allegiance",
+  "abbrev": "uala",
+  "alignment": 1,
+  "legacy": false,
+  "keywords": "menOfTheNorth hobbits",
+  "sources": [
+    {
+      "book": "ttt_jb"
+    }
+  ],
+  "faction_figures": [
+    {
+      "figure_id": 456
+    },
+    {
+      "figure_id": 789
+    }
+  ]
+}
+```
+
+`name` and `abbrev` must be unique.
+
+`alignment` is 0 = Good, 1 = Evil
+
+`legacy` determines if the payload represents an Army List (`false`) or an allegiance (`true`).
 
 ### `GET /figure/:id`
 
