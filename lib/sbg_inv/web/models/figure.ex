@@ -56,9 +56,13 @@ defmodule SbgInv.Web.Figure do
     put_assoc(changeset(model, params), :characters, characters)
   end
 
-  def query_by_id(figure_id) do
+  def query_by_id(figure_ids) when is_list(figure_ids) do
     from f in Figure,
-    where: f.id == ^figure_id
+    where: f.id in ^figure_ids
+  end
+
+  def query_by_id(figure_id) when is_integer(figure_id) or is_binary(figure_id) do
+    query_by_id([ figure_id ])
   end
 
   def query_stats(figure_id) do

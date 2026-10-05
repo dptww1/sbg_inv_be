@@ -588,9 +588,13 @@ Example input payload:
 
 `name` and `abbrev` must be unique.
 
-`alignment` is 0 = Good, 1 = Evil
+`alignment` is 0 = Good, 1 = Evil.
 
 `legacy` determines if the payload represents an Army List (`false`) or an allegiance (`true`).
+
+`sources` should be supplied for non-legacy army lists
+
+`faction_figures` is required.
 
 ### `PUT /faction/:id`
 
@@ -629,9 +633,13 @@ Example input payload:
 
 `name` and `abbrev` must be unique.
 
-`alignment` is 0 = Good, 1 = Evil
+`alignment` is 0 = Good, 1 = Evil.
 
 `legacy` determines if the payload represents an Army List (`false`) or an allegiance (`true`).
+
+`sources` should be supplied for non-legacy army lists
+
+`faction_figures` is required.
 
 ### `GET /figure/:id`
 

@@ -227,6 +227,9 @@ One or more references to the place where an [army_lists](#army_lists)'s specs a
 An army list can have more than one reference (e.g. Rivendell) which makes this table
 necessary (as opposed to embedding the source in the [army_lists](#army_lists) table).
 
+Legacy army lists (a.k.a. allegiances) are an SBGInventory-specific idea and so will not
+have any entries in this table.
+
 | Field | Type | Notes |
 |-------|------|-------|
 | army_list_id | int8 | FK to [army_lists](#army_lists) `id`

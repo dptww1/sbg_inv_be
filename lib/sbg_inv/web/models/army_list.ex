@@ -25,7 +25,7 @@ defmodule SbgInv.Web.ArmyList do
   def changeset(model, params \\ %{}) do
     model
     |> cast(params, @required_fields ++ @optional_fields)
-    |> cast_assoc(:sources, required: true)
+    |> cast_assoc(:sources)
     |> cast_assoc(:faction_figures, required: true, with: &FactionFigure.changeset_for_army_list/2)
     |> validate_required(@required_fields)
     |> unique_constraint(:name)
