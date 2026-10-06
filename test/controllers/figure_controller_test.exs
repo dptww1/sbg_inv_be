@@ -255,6 +255,14 @@ defmodule SbgInv.Web.FigureControllerTest do
            }
   end
 
+  test "can't create figure with duplicate name", %{conn: conn} do
+    %{conn: conn, user: user} = TestHelper.set_up_std_scenario(conn)
+    TestHelper.promote_user_to_admin(user)
+
+    conn = post conn, Routes.figure_path(conn, :create), figure: %{name: "ABC", type: :warrior}
+    assert conn.status == 422
+  end
+
   test "can't create figure if anonymous", %{conn: conn} do
     conn = post conn, Routes.figure_path(conn, :create), figure: @valid_attrs
     assert conn.status == 401

@@ -14,7 +14,7 @@ defmodule SbgInv.FigureTest do
   setup do
     # Create Figures and Characters
     decoy_char = Repo.insert!(%Character{name: "stu"})
-    decoy_figure = Repo.insert!(Figure.changeset_with_characters(%Figure{}, Map.put(@valid_attrs, :character_ids, [decoy_char.id])))
+    decoy_figure = Repo.insert!(Figure.changeset_with_characters(%Figure{}, %{name: "fig", type: :hero, character_ids: [decoy_char.id]}))
 
     fotr_book = Book.query_by_key("fotr") |> Repo.one!
 

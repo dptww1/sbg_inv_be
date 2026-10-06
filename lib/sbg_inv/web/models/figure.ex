@@ -38,6 +38,7 @@ defmodule SbgInv.Web.Figure do
     |> cast(params, @required_fields ++ @optional_fields)
     |> put_assoc(:faction_figure, Map.get(params, "faction_figure", []))
     |> validate_required(@required_fields)
+    |> unique_constraint(:name)
   end
 
   @doc """
@@ -53,7 +54,8 @@ defmodule SbgInv.Web.Figure do
       (Map.get(params, :character_ids, []) # models & tests use symbols
        |> load_characters)
 
-    put_assoc(changeset(model, params), :characters, characters)
+    changeset(model, params)
+    |> put_assoc(:characters, characters)
   end
 
   def query_by_id(figure_ids) when is_list(figure_ids) do

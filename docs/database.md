@@ -375,7 +375,7 @@ Other figure types get a row for each equipment configuration: Orc with shield, 
 
 | Field | Type | Notes |
 |-------|------|--------
-| name | varchar(255) |
+| name | varchar(255) | must be unique
 | type | int4 | a [Figure Type](#figure-type) value
 | unique | bool | `true` for unique characters (Aragorn, Smaug, etc)
 | inserted_at | timestamp |
