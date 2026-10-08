@@ -179,10 +179,10 @@ defmodule SbgInv.Web.FigureControllerTest do
     assert 0 == Repo.all(Character) |> length
   end
 
-  test "can create figure with character", %{conn: conn} do
+  test "can create figure and character simultaneously", %{conn: conn} do
     user = Repo.insert! %User{name: "abc", email: "xyz@example.com", is_admin: true}
     conn = TestHelper.create_session(conn, user)
-    conn = post conn, Routes.figure_path(conn, :create), figure: Map.merge(@valid_attrs, %{ create_char: true})
+    conn = post conn, Routes.figure_path(conn, :create), figure: Map.merge(@valid_attrs, %{create_char: true})
 
     check = Repo.one!(Figure) |> Repo.preload([:faction_figure, [characters: :figures]])
 
