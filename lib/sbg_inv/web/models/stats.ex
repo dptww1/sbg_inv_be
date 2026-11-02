@@ -19,7 +19,7 @@ defmodule SbgInv.Web.Stats do
       amt: ufh.amount
     },
     limit: 20,
-    order_by: [desc: ufh.op_date]
+    order_by: [desc: ufh.op_date, desc: ufh.inserted_at]
   end
 
   def query_most_collected_character do
