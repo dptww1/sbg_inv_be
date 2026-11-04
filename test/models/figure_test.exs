@@ -78,15 +78,15 @@ defmodule SbgInv.FigureTest do
 
   test "find_by_id() works with valid id", context do
     fig = Figure.query_by_id(context.figure.id)
-          |> Repo.one!
+    |> Repo.one!
 
     assert fig.name == @valid_attrs.name
   end
 
   test "with_characters_and_resources() works with valid id", context do
     fig = Figure.query_by_id(context.figure.id)
-          |> Figure.with_characters_and_resources_and_rules
-          |> Repo.one!
+    |> Figure.with_characters_and_resources_and_rules
+    |> Repo.one!
 
     assert fig.name == @valid_attrs.name
     assert length(fig.characters) == 1
@@ -96,8 +96,8 @@ defmodule SbgInv.FigureTest do
 
   test "with_user() works with no user", context do
     fig = Figure.query_by_id(context.figure.id)
-          |> Figure.with_user(-1)
-          |> Repo.one!
+    |> Figure.with_user(-1)
+    |> Repo.one!
 
     assert fig.name == @valid_attrs.name
     assert length(fig.user_figure) == 0
@@ -105,8 +105,8 @@ defmodule SbgInv.FigureTest do
 
   test "with_user() works with valid user", context do
     fig = Figure.query_by_id(context.figure.id)
-          |> Figure.with_user(context.user.id)
-          |> Repo.one!
+    |> Figure.with_user(context.user.id)
+    |> Repo.one!
 
     assert fig.name == @valid_attrs.name
     assert Enum.at(fig.user_figure, 0).owned == 2
@@ -115,8 +115,8 @@ defmodule SbgInv.FigureTest do
 
   test "with_factions() works with a valid id", context do
     fig = Figure.query_by_id(context.figure.id)
-          |> Figure.with_factions
-          |> Repo.one!
+    |> Figure.with_factions
+    |> Repo.one!
 
     assert fig.name == @valid_attrs.name
     assert length(fig.faction_figure) == 2
@@ -126,8 +126,8 @@ defmodule SbgInv.FigureTest do
 
   test "with_user_history() works with a valid id", context do
     fig = Figure.query_by_id(context.figure.id)
-          |> Figure.with_user_history(context.user.id)
-          |> Repo.one!
+    |> Figure.with_user_history(context.user.id)
+    |> Repo.one!
 
     assert fig.name == @valid_attrs.name
     assert length(fig.user_figure_history) == 2
@@ -137,8 +137,8 @@ defmodule SbgInv.FigureTest do
 
   test "with_scenarios() works with a valid id", context do
     fig = Figure.query_by_id(context.figure.id)
-          |> Figure.with_scenarios
-          |> Repo.one!
+    |> Figure.with_scenarios
+    |> Repo.one!
 
     assert fig.name == @valid_attrs.name
     assert Pathex.get(fig, path(:role / 0 / :name)) == "t"
