@@ -7,13 +7,13 @@ defmodule SbgInv.Web.FigureControllerTest do
   alias SbgInv.Web.{Character, FactionFigure, Figure, User, UserFigureHistory}
 
   @valid_attrs %{
-    name: "The Name",
-    plural_name: "The Plural Name",
-    type: 1,
-    unique: false,
-    slug: "/rohan/the-name",
-    factions: ["rohan", "shire"],
-    same_as: ""
+    "name" => "The Name",
+    "plural_name" => "The Plural Name",
+    "type" => 1,
+    "unique" => false,
+    "slug" => "/rohan/the-name",
+    "factions" => ["rohan", "shire"],
+    "same_as" => ""
   }
 
   setup %{conn: conn} do
@@ -207,8 +207,42 @@ defmodule SbgInv.Web.FigureControllerTest do
     # Characters aren't reflected directly in figure_view, except through the character's rules and resources
     # But the service creates a character with neither of those. So we need separate checks.
     assert length(check.characters) == 1
-    assert hd(check.characters).name == Map.get(@valid_attrs, :name)
+    assert hd(check.characters).name == Map.get(@valid_attrs, "name")
     assert length(hd(check.characters).figures) == 1
+  end
+
+  test "can create figure and assign to existing character", %{conn: conn} do
+    user = Repo.insert! %User{name: "abc", email: "xyz@example.com", is_admin: true}
+    conn = TestHelper.create_session(conn, user)
+
+    ch = Repo.insert! %Character{name: "ch1"}
+
+    conn = post conn, Routes.figure_path(conn, :create), figure: Map.merge(@valid_attrs, %{"character_ids" =>[ ch.id ]})
+
+    check = Repo.one!(Figure) |> Repo.preload([:faction_figure, [characters: :figures]])
+
+    assert json_response(conn, 200)["data"] == %{
+             "id" => check.id,
+             "name" => "The Name",
+             "plural_name" => "The Plural Name",
+             "type" => "warrior",
+             "unique" => false,
+             "slug" => "/rohan/the-name",
+             "history" => [],
+             "owned" => 0,
+             "painted" => 0,
+             "scenarios" => [],
+             "factions" => ["rohan", "shire"],
+             "rules" => [],
+             "resources" => [],
+             "total_owned" => 0,
+             "total_painted" => 0
+           }
+
+    # Characters aren't reflected directly in figure_view, except through the character's rules and resources
+    # But the service creates a character with neither of those. So we need separate checks.
+    assert length(check.characters) == 1
+    assert hd(check.characters).name == "ch1"
   end
 
   test "can create figure as 'copy' of existing figure", %{conn: conn} do
@@ -285,9 +319,20 @@ defmodule SbgInv.Web.FigureControllerTest do
     Repo.insert! %FactionFigure{figure_id: figure_id, faction_id: 14}
     Repo.insert! %FactionFigure{figure_id: figure_id, faction_id: 35}
 
+    fig = Figure.query_by_id(figure_id)
+    |> Figure.with_factions
+    |> Figure.with_scenarios
+    |> Figure.with_characters_and_resources_and_rules()
+    |> Repo.one
+
+    update_fig = fig
+    |> Map.from_struct()
+    |> Map.merge(@valid_attrs)
+    |> Map.put("character_ids", Enum.map(fig.characters, &(&1.id)))
+
     # We only edit the Figure<->Character relation from the Character side,
     # so updating the figure should preserve any Character relation
-    conn = put conn, Routes.figure_path(conn, :update, figure_id), figure: @valid_attrs
+    conn = put conn, Routes.figure_path(conn, :update, figure_id), figure: update_fig
 
     check = Figure.query_by_id(figure_id)
             |> Figure.with_characters_and_resources_and_rules

@@ -15,9 +15,11 @@ defmodule SbgInv.Web.FigureController do
 
   def update(conn, %{"id" => id, "figure" => params}) do
     with_admin_user conn do
-      figure = Figure.query_by_id(id)
-               |> Figure.with_factions
-               |> Repo.one!
+      figure =
+        Figure.query_by_id(id)
+        |> Figure.with_factions
+        |> Figure.with_characters_and_resources_and_rules
+        |> Repo.one!
 
       update_or_create(conn, figure, params)
     end
@@ -56,7 +58,16 @@ defmodule SbgInv.Web.FigureController do
     |> Enum.map(&(%{:faction_id => &1.id}))
     |> Enum.into([])
 
-    changeset = Figure.changeset(figure, Map.put(params, "faction_figure", ffs))
+    chs = Map.get(params, "character_ids", [])
+    |> Enum.map(&Character.query_by_id/1)
+    |> Enum.map(&Repo.one/1)
+
+    changeset =
+      Figure.changeset_with_characters(
+        figure,
+        params
+        |> Map.put("faction_figure", ffs)
+        |> Map.put("characters", chs))
 
     case Repo.insert_or_update(changeset) do
       {:ok, figure} ->
@@ -85,7 +96,7 @@ defmodule SbgInv.Web.FigureController do
 
     changeset = Figure.changeset(new_figure, %{"faction_figure" => ffs})
                 |> Changeset.put_assoc(:role, src_figure.role)
-                |> Changeset.put_assoc(:characters, src_figure.characters)
+    |> Changeset.put_assoc(:characters, src_figure.characters)
 
     case Repo.insert_or_update(changeset) do
       {:ok, figure}        -> render(conn, "figure.json", figure: load_figure(conn, figure.id))

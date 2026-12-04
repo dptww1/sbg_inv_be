@@ -797,7 +797,8 @@ There are two possible types of payload:
     "slug": "/arnor/new-figure",
     "type": "hero",
     "unique": true,
-    "create_char": false
+    "create_char": false,
+    "character_ids": [ 12 ]
   }
 }
 ```
@@ -818,6 +819,8 @@ strings.
 
 If `"create_char"` is `true`, then a [character](https://github.com/dptww1/sbg_inv_be/blob/master/docs/database.md#character)
 named `"name"` is created, and the new figure is associated with that character.
+
+If `"character_ids"` is provided, the figure is assigned to the given character IDs, and the `"create_char"` parameter is ignored.
 
 2. Example input payload for creating a new figure copied from another figure:
 
@@ -893,7 +896,8 @@ Example input payload:
     "plural_name": "New Figure2 Names",
     "slug": "/arnor/new-figure2",
     "type": "hero",
-    "unique": true
+    "unique": true,
+    "character_ids": [ 12 ]
   }
 }
 ```

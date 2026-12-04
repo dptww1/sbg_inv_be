@@ -8,7 +8,7 @@ defmodule SbgInv.FigureTest do
   alias SbgInv.Web.{ScenarioFaction, Scenario, ScenarioResource}
   alias SbgInv.Web.{UserFigure, UserFigureHistory}
 
-  @valid_attrs %{name: "some content", type: :hero}
+  @valid_attrs %{"name" => "some content", "type" => "hero"}
   @invalid_attrs %{}
 
   setup do
@@ -24,7 +24,7 @@ defmodule SbgInv.FigureTest do
     ]
 
     check_char = Repo.insert!(%Character{name: "xyz", resources: resources})
-    check_figure = Repo.insert!(Figure.changeset_with_characters(%Figure{}, Map.put(@valid_attrs, :character_ids, [check_char.id])))
+    check_figure = Repo.insert!(Figure.changeset_with_characters(%Figure{}, Map.put(@valid_attrs, "character_ids", [check_char.id])))
 
     user = TestHelper.create_user()
     user2 = TestHelper.create_user("b", "c@d.com")
@@ -80,7 +80,7 @@ defmodule SbgInv.FigureTest do
     fig = Figure.query_by_id(context.figure.id)
     |> Repo.one!
 
-    assert fig.name == @valid_attrs.name
+    assert fig.name == @valid_attrs["name"]
   end
 
   test "with_characters_and_resources() works with valid id", context do
@@ -88,7 +88,7 @@ defmodule SbgInv.FigureTest do
     |> Figure.with_characters_and_resources_and_rules
     |> Repo.one!
 
-    assert fig.name == @valid_attrs.name
+    assert fig.name == @valid_attrs["name"]
     assert length(fig.characters) == 1
     assert Enum.at(fig.characters, 0).name == "xyz"
     assert length(Enum.at(fig.characters, 0).resources) == 2
@@ -99,7 +99,7 @@ defmodule SbgInv.FigureTest do
     |> Figure.with_user(-1)
     |> Repo.one!
 
-    assert fig.name == @valid_attrs.name
+    assert fig.name == @valid_attrs["name"]
     assert length(fig.user_figure) == 0
   end
 
@@ -108,7 +108,7 @@ defmodule SbgInv.FigureTest do
     |> Figure.with_user(context.user.id)
     |> Repo.one!
 
-    assert fig.name == @valid_attrs.name
+    assert fig.name == @valid_attrs["name"]
     assert Enum.at(fig.user_figure, 0).owned == 2
     assert Enum.at(fig.user_figure, 0).painted == 7
   end
@@ -118,7 +118,7 @@ defmodule SbgInv.FigureTest do
     |> Figure.with_factions
     |> Repo.one!
 
-    assert fig.name == @valid_attrs.name
+    assert fig.name == @valid_attrs["name"]
     assert length(fig.faction_figure) == 2
     assert Enum.at(fig.faction_figure, 0).faction_id == 34
     assert Enum.at(fig.faction_figure, 1).faction_id == 35
@@ -129,7 +129,7 @@ defmodule SbgInv.FigureTest do
     |> Figure.with_user_history(context.user.id)
     |> Repo.one!
 
-    assert fig.name == @valid_attrs.name
+    assert fig.name == @valid_attrs["name"]
     assert length(fig.user_figure_history) == 2
     assert Enum.at(fig.user_figure_history, 0).op_date == ~D[2022-03-24]
     assert Enum.at(fig.user_figure_history, 1).op_date == ~D[2022-04-02]
@@ -140,7 +140,7 @@ defmodule SbgInv.FigureTest do
     |> Figure.with_scenarios
     |> Repo.one!
 
-    assert fig.name == @valid_attrs.name
+    assert fig.name == @valid_attrs["name"]
     assert Pathex.get(fig, path(:role / 0 / :name)) == "t"
     assert Pathex.get(fig, path(:role / 0 / :scenario_faction / :scenario / :name)) == "a"
   end

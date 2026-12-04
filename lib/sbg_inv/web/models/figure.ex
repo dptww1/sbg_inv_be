@@ -21,7 +21,7 @@ defmodule SbgInv.Web.Figure do
     has_many :faction_figure, FactionFigure, on_replace: :delete
     has_many :user_figure_history, UserFigureHistory
     many_to_many :characters, Character,
-                 join_through: "character_figures"
+                 join_through: "character_figures", on_replace: :delete
   end
 
   @required_fields [:name, :type]
@@ -48,11 +48,8 @@ defmodule SbgInv.Web.Figure do
   """
   def changeset_with_characters(model, params \\ %{}) do
     characters =
-      (Map.get(params, "character_ids", []) # controllers use strings
-       |> load_characters)
-      ++
-      (Map.get(params, :character_ids, []) # models & tests use symbols
-       |> load_characters)
+      Map.get(params, "character_ids", []) # controllers use strings
+      |> load_characters
 
     changeset(model, params)
     |> put_assoc(:characters, characters)
@@ -77,11 +74,15 @@ defmodule SbgInv.Web.Figure do
     }
   end
 
-  def with_characters_and_resources_and_rules(query) do
+  def with_characters(query) do
     ch_query = from ch in Character, order_by: :name
 
     from q in query,
-    preload: [characters: ^ch_query],
+    preload: [characters: ^ch_query]
+  end
+
+  def with_characters_and_resources_and_rules(query) do
+    from wc in with_characters(query),
     preload: [characters: [[resources: :book], [rules: :book]]]
   end
 
