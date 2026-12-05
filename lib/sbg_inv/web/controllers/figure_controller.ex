@@ -75,8 +75,11 @@ defmodule SbgInv.Web.FigureController do
         if Map.get(params, "create_char"), do: create_character(figure)
         render(conn, "figure.json", figure: figure)
 
-      {:error, _changeset} ->
-        send_resp(conn, :unprocessable_entity, "")
+      {:error, changeset} ->
+        conn
+        |> put_status(:unprocessable_entity)
+        |> put_view(SbgInv.Web.ChangesetView)
+        |> render("error.json", changeset: changeset)
     end
   end
 

@@ -294,7 +294,7 @@ defmodule SbgInv.Web.FigureControllerTest do
     TestHelper.promote_user_to_admin(user)
 
     conn = post conn, Routes.figure_path(conn, :create), figure: %{name: "ABC", type: :warrior}
-    assert conn.status == 422
+    assert json_response(conn, 422)["errors"] != %{}
   end
 
   test "can't create figure if anonymous", %{conn: conn} do
